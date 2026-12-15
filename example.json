@@ -1,0 +1,38 @@
+{
+  "run": [
+    {
+      "issue": "1958-2-1",
+      "held": true
+    },
+    {
+      "issue": "1958-2-2",
+      "held": false
+    },
+    {
+      "issue": "1958-2-3",
+      "held": false
+    },
+    {
+      "issue": "1958-2-4",
+      "held": false
+    },
+    {
+      "issue": "1958-2-5",
+      "held": false
+    }
+  ],
+  "donors": [
+    {
+      "volume": "East",
+      "issues": "1958-2-2 | 1958-2-3"
+    },
+    {
+      "volume": "West",
+      "issues": "1958-2-3 | 1958-2-4"
+    },
+    {
+      "volume": "Complete spring",
+      "issues": "1958-2-2 | 1958-2-3 | 1958-2-4"
+    }
+  ]
+}

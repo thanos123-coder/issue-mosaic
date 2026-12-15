@@ -1,0 +1,19 @@
+{
+  "name": "issue-mosaic",
+  "version": "0.2.0",
+  "description": "Find the fewest donor volumes needed to fill a journal run while respecting combined issues, competing copies and remaining gaps.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "issue-mosaic": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

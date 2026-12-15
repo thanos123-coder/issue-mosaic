@@ -1,0 +1,33 @@
+{
+  "name": "Issue Mosaic",
+  "slug": "issue-mosaic",
+  "job": "Find the fewest donor volumes needed to fill a journal run while respecting combined issues, competing copies and remaining gaps.",
+  "category": "Creative production",
+  "color": "#874129",
+  "tint": "#fbe9da",
+  "story": "As a serials librarian, you need issues 2, 3 and 4. One donor offers a bound volume covering 2 and 3, another has 3 and 4, and a third offers all three. Decide which volumes to request while keeping combined issues and unfilled gaps visible.",
+  "tables": {
+    "run": "Use one unique issue identifier per required number, including year and volume. Set held true for usable local copies. The issue field cannot contain a pipe or leading or trailing whitespace.",
+    "donors": "Each unique volume identifies a donor item. Its issues field lists the covered identifiers separated by pipes. Expand a combined issue into every number it covers."
+  },
+  "method": "Subtract held numbers and compute the union of attainable gaps. Enumerate subsets of up to 18 donor volumes to cover that union with the fewest items. Break ties by fewer duplicate issue copies and then input order. Allow up to 1,000 required numbers. Retain unavailable gaps separately from the optimization.",
+  "handoff": "Review selection for requested volumes and unique contributions. The coverage table lists the source copies, overlap and missing numbers. Remove a damaged donor volume and rerun to see whether another combination still completes the run.",
+  "limits": "Condition, completeness of individual pages and cataloging equivalence require physical verification. The plan treats donor volumes as indivisible.",
+  "checks": "A single complete donor beats two partial donors. A combined number can cover two gaps. An unobtainable number remains missing without preventing selection for the others.",
+  "pilot": "Compare with a previous exchange list. Measure requested volumes, duplicates received and gaps remaining after inspection.",
+  "review": {
+    "change": "Each replacement plan separates duplicates of held issues from extra copies arriving in the same delivery.",
+    "guide": "Match replacementRow in replacementOverlaps to replacements. Check donorRows against the original offers to see which volumes bring each extra copy. Names with a pipe, quote, backslash, control character or edge space are quoted in combined donor lists.",
+    "test": "When East and West both supply a held issue and a shared missing issue, the fallback has one shelf overlap and two delivery overlaps.",
+    "limit": "For a held issue, the first incoming copy counts against the shelf and each subsequent copy counts against the delivery."
+  },
+  "upgrade": {
+    "table": "replacements",
+    "title": "Prepare for a donor withdrawal",
+    "guide": "Find the unavailable volume and compare its replacement plan with the original requests. The request column lists new volumes and the release column lists other requests that can be dropped. Newly lost issues exclude gaps that already existed.",
+    "example": "If Complete spring withdraws, East and West still recover three issues with one duplicate. Issue 5 was already unfilled.",
+    "change": "Each selected donor now has a fallback combination showing changed requests, duplicate copies and newly lost issues.",
+    "limit": "The alternatives assume a single withdrawal and allow all uncommitted requests to change. Physical completeness still needs checking."
+  },
+  "tip": "Sum the duplicate copy counts across selected volumes. Shared issue IDs appear on every relevant volume, while extra copies count only after earlier holdings or donors."
+}

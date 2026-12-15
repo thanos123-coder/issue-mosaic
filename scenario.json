@@ -1,0 +1,63 @@
+{
+  "title": "West also holds issue five",
+  "note": "West confirms that its volume also includes issue 5. East and West together recover all four missing issues with just one duplicate, issue 3.",
+  "input": {
+    "run": [
+      {
+        "issue": "1958-2-1",
+        "held": true
+      },
+      {
+        "issue": "1958-2-2",
+        "held": false
+      },
+      {
+        "issue": "1958-2-3",
+        "held": false
+      },
+      {
+        "issue": "1958-2-4",
+        "held": false
+      },
+      {
+        "issue": "1958-2-5",
+        "held": false
+      }
+    ],
+    "donors": [
+      {
+        "volume": "East",
+        "issues": "1958-2-2 | 1958-2-3"
+      },
+      {
+        "volume": "West",
+        "issues": "1958-2-3 | 1958-2-4 | 1958-2-5"
+      },
+      {
+        "volume": "Complete spring",
+        "issues": "1958-2-2 | 1958-2-3 | 1958-2-4"
+      }
+    ]
+  },
+  "table": "selection",
+  "expected": [
+    {
+      "volume": "East",
+      "issues": "1958-2-2 | 1958-2-3",
+      "overlappingIssues": "1958-2-3",
+      "duplicateCopies": 0,
+      "duplicatesOnArrival": "",
+      "uniqueCount": 1,
+      "uniqueContribution": "1958-2-2"
+    },
+    {
+      "volume": "West",
+      "issues": "1958-2-3 | 1958-2-4 | 1958-2-5",
+      "overlappingIssues": "1958-2-3",
+      "duplicateCopies": 1,
+      "duplicatesOnArrival": "1958-2-3",
+      "uniqueCount": 2,
+      "uniqueContribution": "1958-2-4 | 1958-2-5"
+    }
+  ]
+}
